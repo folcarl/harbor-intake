@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.log
+*.pem
+.idea/
+.vscode/
+web/node_modules/
+static/

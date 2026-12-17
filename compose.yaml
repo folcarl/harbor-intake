@@ -1,0 +1,19 @@
+name: harbor-intake
+services:
+  demo:
+    build: .
+    environment:
+      HARBOR_DEMO: "1"
+    ports:
+      - "127.0.0.1:${HARBOR_PORT:-8092}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8080/api/v1/health',timeout=2)"]
+      interval: 6s
+      timeout: 3s
+      retries: 8
+  checks:
+    profiles: [test]
+    build: .
+    environment:
+      HARBOR_DEMO: "1"
+    command: ["python","-m","unittest","discover","-s","tests","-v"]
